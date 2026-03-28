@@ -1,0 +1,510 @@
+/* ========================================
+   MOLECULE GAME — Estilos Globales
+   Estética: laboratorio oscuro con neón
+   ======================================== */
+
+/* --- Variables CSS --- */
+:root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #111827;
+    --bg-card: #1a1f35;
+    --bg-card-hover: #242a45;
+
+    --neon-cyan: #00f0ff;
+    --neon-green: #39ff14;
+    --neon-pink: #ff2d95;
+    --neon-purple: #b14dff;
+    --neon-yellow: #ffe600;
+    --neon-orange: #ff6b2b;
+
+    --text-primary: #e8eaf6;
+    --text-secondary: #8892b0;
+    --text-dim: #4a5568;
+
+    --glow-cyan: 0 0 15px rgba(0, 240, 255, 0.4);
+    --glow-green: 0 0 15px rgba(57, 255, 20, 0.4);
+    --glow-pink: 0 0 15px rgba(255, 45, 149, 0.4);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 50%;
+
+    --font-main: 'Outfit', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font-main);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: none;
+}
+
+/* --- Screens --- */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* --- Canvas --- */
+#game-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: var(--bg-primary);
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(0, 240, 255, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(177, 77, 255, 0.03) 0%, transparent 50%);
+}
+
+#particles-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* --- Grid Pattern Overlay --- */
+#game-canvas::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        linear-gradient(rgba(0, 240, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+/* --- Top Bar --- */
+#top-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, rgba(10, 14, 26, 0.95) 0%, rgba(10, 14, 26, 0) 100%);
+}
+
+.top-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    position: relative;
+}
+
+.top-btn:active {
+    transform: scale(0.92);
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--neon-cyan);
+}
+
+#molecule-status {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-align: center;
+    min-height: 20px;
+    transition: color var(--transition-normal);
+}
+
+#molecule-status.found {
+    color: var(--neon-green);
+    text-shadow: var(--glow-green);
+    animation: pulse 0.5s ease;
+}
+
+.badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--neon-pink);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--glow-pink);
+}
+
+.badge.hidden {
+    display: none;
+}
+
+/* --- Atom Palette --- */
+#atom-palette {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px 20px;
+    overflow-x: auto;
+    justify-content: center;
+    background: linear-gradient(0deg, rgba(10, 14, 26, 0.98) 0%, rgba(10, 14, 26, 0) 100%);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+#atom-palette::-webkit-scrollbar {
+    display: none;
+}
+
+.atom-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 14px;
+    min-width: 56px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-md);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    flex-shrink: 0;
+}
+
+.atom-btn:active {
+    transform: scale(0.93);
+}
+
+.atom-btn .atom-symbol {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.atom-btn .atom-name {
+    font-size: 9px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Colores individuales de cada botón de átomo */
+.atom-btn[data-element="H"] { border-color: rgba(255, 255, 255, 0.15); }
+.atom-btn[data-element="H"] .atom-symbol { color: #e0e0e0; }
+.atom-btn[data-element="H"]:active { background: rgba(255, 255, 255, 0.08); box-shadow: 0 0 12px rgba(255,255,255,0.15); }
+
+.atom-btn[data-element="C"] { border-color: rgba(100, 100, 100, 0.3); }
+.atom-btn[data-element="C"] .atom-symbol { color: #888; }
+.atom-btn[data-element="C"]:active { background: rgba(100, 100, 100, 0.15); box-shadow: 0 0 12px rgba(100,100,100,0.2); }
+
+.atom-btn[data-element="O"] { border-color: rgba(255, 68, 68, 0.25); }
+.atom-btn[data-element="O"] .atom-symbol { color: #ff4444; }
+.atom-btn[data-element="O"]:active { background: rgba(255, 68, 68, 0.1); box-shadow: 0 0 12px rgba(255,68,68,0.2); }
+
+.atom-btn[data-element="N"] { border-color: rgba(68, 136, 255, 0.25); }
+.atom-btn[data-element="N"] .atom-symbol { color: #4488ff; }
+.atom-btn[data-element="N"]:active { background: rgba(68, 136, 255, 0.1); box-shadow: 0 0 12px rgba(68,136,255,0.2); }
+
+.atom-btn[data-element="S"] { border-color: rgba(255, 221, 0, 0.25); }
+.atom-btn[data-element="S"] .atom-symbol { color: #ffdd00; }
+.atom-btn[data-element="S"]:active { background: rgba(255, 221, 0, 0.1); box-shadow: 0 0 12px rgba(255,221,0,0.2); }
+
+.atom-btn[data-element="Cl"] { border-color: rgba(68, 255, 68, 0.25); }
+.atom-btn[data-element="Cl"] .atom-symbol { color: #44ff44; }
+.atom-btn[data-element="Cl"]:active { background: rgba(68, 255, 68, 0.1); box-shadow: 0 0 12px rgba(68,255,68,0.2); }
+
+/* --- Library Screen --- */
+#library-screen {
+    background: var(--bg-primary);
+    overflow: hidden;
+}
+
+#library-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#library-title {
+    flex: 1;
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#library-progress {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+#library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 12px;
+    padding: 16px;
+    overflow-y: auto;
+    flex: 1;
+    -webkit-overflow-scrolling: touch;
+}
+
+.molecule-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.molecule-card:active {
+    transform: scale(0.95);
+}
+
+.molecule-card.discovered {
+    border-color: rgba(0, 240, 255, 0.15);
+    background: linear-gradient(145deg, var(--bg-card), rgba(0, 240, 255, 0.04));
+}
+
+.molecule-card.discovered:active {
+    background: var(--bg-card-hover);
+    box-shadow: var(--glow-cyan);
+}
+
+.molecule-card.locked {
+    opacity: 0.4;
+}
+
+.molecule-card .card-formula {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--neon-cyan);
+    min-height: 28px;
+}
+
+.molecule-card.locked .card-formula {
+    color: var(--text-dim);
+}
+
+.molecule-card .card-name {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.molecule-card.locked .card-name {
+    color: var(--text-dim);
+}
+
+.molecule-card .card-icon {
+    font-size: 28px;
+    margin-bottom: 4px;
+}
+
+/* --- Modals --- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    background: var(--bg-secondary);
+    border: 1px solid rgba(0, 240, 255, 0.15);
+    border-radius: var(--radius-lg);
+    padding: 32px 24px;
+    max-width: 340px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), var(--glow-cyan);
+    animation: modalAppear 0.4s ease;
+}
+
+.discovery-icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+    animation: bounce 0.6s ease;
+}
+
+.formula-big {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+    margin: 8px 0;
+}
+
+.molecule-name-big {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 4px 0;
+}
+
+.molecule-fact {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 12px 0 20px;
+    font-style: italic;
+}
+
+.btn-primary {
+    padding: 12px 32px;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: var(--bg-primary);
+    font-family: var(--font-main);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    letter-spacing: 0.5px;
+}
+
+.btn-primary:active {
+    transform: scale(0.95);
+    opacity: 0.9;
+}
+
+/* --- Animations --- */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+    0% { transform: scale(0) rotate(-15deg); }
+    50% { transform: scale(1.2) rotate(5deg); }
+    100% { transform: scale(1) rotate(0); }
+}
+
+@keyframes modalAppear {
+    0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 5px rgba(0, 240, 255, 0.2); }
+    50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.5); }
+}
+
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Molecule card entry animation */
+.molecule-card {
+    animation: fadeInUp 0.3s ease backwards;
+}
+
+/* --- Scrollbar Styling --- */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.2);
+    border-radius: 2px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* --- Utilities --- */
+.hidden {
+    display: none !important;
+}
+
+/* --- Discovery title style --- */
+#discovery-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--neon-green);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+}

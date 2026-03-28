@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0e1a">
+    <title>Molecule Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============ PANTALLA DE JUEGO ============ -->
+    <div id="game-screen" class="screen active">
+        <!-- Canvas principal -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Barra superior -->
+        <header id="top-bar">
+            <button id="btn-clear" class="top-btn" title="Limpiar todo">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+            </button>
+            <div id="molecule-status"></div>
+            <button id="btn-library" class="top-btn" title="Biblioteca">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span id="library-badge" class="badge hidden">0</span>
+            </button>
+        </header>
+
+        <!-- Paleta de átomos -->
+        <div id="atom-palette">
+            <button class="atom-btn" data-element="H">
+                <span class="atom-symbol">H</span>
+                <span class="atom-name">Hidrógeno</span>
+            </button>
+            <button class="atom-btn" data-element="C">
+                <span class="atom-symbol">C</span>
+                <span class="atom-name">Carbono</span>
+            </button>
+            <button class="atom-btn" data-element="O">
+                <span class="atom-symbol">O</span>
+                <span class="atom-name">Oxígeno</span>
+            </button>
+            <button class="atom-btn" data-element="N">
+                <span class="atom-symbol">N</span>
+                <span class="atom-name">Nitrógeno</span>
+            </button>
+            <button class="atom-btn" data-element="S">
+                <span class="atom-symbol">S</span>
+                <span class="atom-name">Azufre</span>
+            </button>
+            <button class="atom-btn" data-element="Cl">
+                <span class="atom-symbol">Cl</span>
+                <span class="atom-name">Cloro</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ============ PANTALLA DE BIBLIOTECA ============ -->
+    <div id="library-screen" class="screen">
+        <header id="library-header">
+            <button id="btn-back" class="top-btn" title="Volver">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+            <h1 id="library-title">Biblioteca</h1>
+            <span id="library-progress">0/20</span>
+        </header>
+        <div id="library-grid"></div>
+    </div>
+
+    <!-- ============ MODAL DESCUBRIMIENTO ============ -->
+    <div id="discovery-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="discovery-icon">🧪</div>
+            <h2 id="discovery-title">¡Molécula Descubierta!</h2>
+            <div id="discovery-formula" class="formula-big"></div>
+            <div id="discovery-name" class="molecule-name-big"></div>
+            <p id="discovery-fact" class="molecule-fact"></p>
+            <button id="btn-close-discovery" class="btn-primary">¡Genial!</button>
+        </div>
+    </div>
+
+    <!-- ============ MODAL DETALLE MOLÉCULA ============ -->
+    <div id="detail-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div id="detail-formula" class="formula-big"></div>
+            <h2 id="detail-name" class="molecule-name-big"></h2>
+            <p id="detail-fact" class="molecule-fact"></p>
+            <button id="btn-close-detail" class="btn-primary">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- ============ PARTÍCULAS (canvas overlay) ============ -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- Scripts -->
+    <script src="js/atoms.js"></script>
+    <script src="js/bonds.js"></script>
+    <script src="js/molecules.js"></script>
+    <script src="js/canvas.js"></script>
+    <script src="js/library.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
