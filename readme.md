@@ -2,7 +2,7 @@
 
 ## Concepto
 
-Una **Progressive Web App (PWA)** para celular donde el usuario arrastra átomos (círculos coloreados con su símbolo químico) sobre un lienzo táctil. Al acercar átomos compatibles, se forman **enlaces químicos** visibles (líneas entre los átomos). Cuando la combinación de átomos y enlaces coincide con una molécula real, se desbloquea en una **Biblioteca** con su nombre, fórmula y un dato histórico.
+El usuario arrastra átomos (círculos coloreados con su símbolo químico) sobre un lienzo táctil. Al acercar átomos compatibles, se forman **enlaces químicos** visibles (líneas entre los átomos). Cuando la combinación de átomos y enlaces coincide con una molécula real, se desbloquea en una **Biblioteca** con su nombre, fórmula y un dato histórico.
 
 ---
 
@@ -88,35 +88,4 @@ Una **Progressive Web App (PWA)** para celular donde el usuario arrastra átomos
 - **HTML5 Canvas** para renderizado de átomos y enlaces
 - **Vanilla JavaScript** (sin frameworks)
 - **CSS** con estética oscura tipo "laboratorio" con acentos neón
-- **PWA** (manifest.json + Service Worker) para instalar en el celular
 - **localStorage** para guardar progreso del jugador
-
----
-
-## Estructura de archivos
-
-```
-Molecule_game/
-├── index.html          ← Página principal
-├── styles.css          ← Estilos globales
-├── manifest.json       ← Config PWA
-├── sw.js               ← Service Worker (offline)
-├── js/
-│   ├── app.js          ← Punto de entrada y coordinación
-│   ├── atoms.js        ← Definiciones y clase Atom
-│   ├── bonds.js        ← Sistema de enlaces
-│   ├── canvas.js       ← Renderizado y eventos táctiles
-│   ├── molecules.js    ← Base de datos + detección
-│   └── library.js      ← Biblioteca de descubrimientos
-└── descripcion.md      ← Este archivo
-```
-
----
-
-## Para instalar en el celular
-
-1. Subir a un hosting gratuito (GitHub Pages, Netlify, o Vercel)
-2. Abrir el link en Chrome del celular
-3. Chrome muestra "Agregar a pantalla de inicio"
-4. Se instala como una app, con ícono y pantalla completa
-5. Funciona incluso sin internet
